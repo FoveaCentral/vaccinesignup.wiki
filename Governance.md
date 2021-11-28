@@ -12,7 +12,7 @@ The technical lead has commit rights on the software, and administrative rights 
 ## Process
 
 We generally use the GitHub issue tracker and pull requests for managing changes. For details, including contribution requirements, see
-[CONTRIBUTING.md](CONTRIBUTING.md). Note that we emphasize two-person review for anything other than low-risk contributions.
+[CONTRIBUTING.md](https://github.com/FoveaCentral/vaccinesignup/blob/main/.github/CONTRIBUTING.md). Note that we emphasize two-person review for anything other than low-risk contributions.
 
 @vaccinesignup requires two-factor authentication (2FA). In addition, this project does not accept SMS as the second factor.
 
