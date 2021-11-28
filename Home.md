@@ -1,4 +1,4 @@
-Welcome to the `HitCounter` Wiki!
+Welcome to the `@vaccinesignup` Wiki!
 
 All documentation outside of GitHub's conventions will be avaliable here.
 
