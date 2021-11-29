@@ -15,26 +15,31 @@ In this document we'll use the term "open source software" (OSS), and treat Free
 
 ## Running locally
 
-Once your development environment is ready, you can run the bot using the two main rake tasks:
+1. Configure environment variables
 
-```bash
-rake vaccinesignup:read_and_notify      # Read DMs and, if there are subscribed zip codes, notify users
-rake vaccinesignup:sync_and_notify      # Sync Locations and, if there are changes, notify users
-```
+    a. The six [environment variables](https://github.com/FoveaCentral/vaccinesignup#mirror-production-locally), used to configure the Postgres and Twitter clients, are summarized in the README.
 
-The README documents all [available tasks](https://github.com/FoveaCentral/vaccinesignup#available-tasks).
+    b. On Heroku, using `config:set` to set a value will automatically restart the application, causing it to take effect.
 
-## Environment variables
+    The TZ (timezone) environment variable is set to ":/usr/share/zoneinfo/UTC" on all tiers. We want all logging to be done in UTC (because then moving the servers has no affect on logs). Using leading-colon helps performance on many systems, especially many Rails systems (because it skips many system calls), and it's easy enough to do. More information is at [How setting the TZ environment variable avoids thousands of system calls](https://blog.packagecloud.io/eng/2017/02/21/set-environment-variable-save-thousands-of-system-calls/). This was implemented with:
 
-The six [environment variables](https://github.com/FoveaCentral/vaccinesignup#mirror-production-locally), used to configure the Postgres and Twitter clients, are summarized in the README.
+	```bash
+	heroku config:set --app vaccinesignup TZ=:/usr/share/zoneinfo/UTC
+	```
 
-On Heroku, using `config:set` to set a value will automatically restart the application, causing it to take effect.
+2. Sync your local staging environment with production via:
 
-The TZ (timezone) environment variable is set to ":/usr/share/zoneinfo/UTC" on all tiers. We want all logging to be done in UTC (because then moving the servers has no affect on logs). Using leading-colon helps performance on many systems, especially many Rails systems (because it skips many system calls), and it's easy enough to do. More information is at [How setting the TZ environment variable avoids thousands of system calls](https://blog.packagecloud.io/eng/2017/02/21/set-environment-variable-save-thousands-of-system-calls/). This was implemented with:
+	```bash
+	bundle ex rake vaccinesignup:reset_staging
+	```
 
-```bash
-heroku config:set --app vaccinesignup TZ=:/usr/share/zoneinfo/UTC
-```
+3. Run the two main tasks to read DMs and sync Locations, both of which send notifications regarding any changes:
+	```bash
+	rake vaccinesignup:read_and_notify      # Read DMs and, if there are subscribed zip codes, notify users
+	rake vaccinesignup:sync_and_notify      # Sync Locations and, if there are changes, notify users
+	```
+
+	The README documents all [available tasks](https://github.com/FoveaCentral/vaccinesignup#available-tasks).
 
 ## Security
 
