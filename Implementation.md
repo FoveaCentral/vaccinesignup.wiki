@@ -5,7 +5,7 @@
 This file provides information on how it's implemented, in the hopes that it will help people make improvements. Many of these sections are notes on how to repeat some task in the future,
 or notes that may help future changes. This document is named "implementation", but it also covers verification issues including testing.
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for information on how to contribute to this project, and the developers section of the README for information on both [how to install this software and a quick-start guide](https://github.com/FoveaCentral/vaccinesignup#developers).
+See [CONTRIBUTING.md](https://github.com/FoveaCentral/vaccinesignup/blob/main/.github/CONTRIBUTING.md) for information on how to contribute to this project, and the developers section of the README for information on both [how to install this software and a quick-start guide](https://github.com/FoveaCentral/vaccinesignup#developers).
 
 If you have the privilege to access the production database directly, or any copy of it, be especially careful about protecting it. We want to ensure we comply with various laws about user privacy, including the EU General Data Protection Regulation (GDPR).
 
