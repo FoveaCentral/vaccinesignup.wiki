@@ -1,5 +1,3 @@
-# Implementation
-
 <!-- SPDX-License-Identifier: (MIT OR CC-BY-3.0+) -->
 
 `@vaccinesignup` is a Twitter bot that notifies users who DM their zip codes about available vaccine-appointment Locations in their area.
