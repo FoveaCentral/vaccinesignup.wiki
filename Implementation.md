@@ -67,14 +67,14 @@ We include keys for the forms we don't use in some languages so that translation
 
 Here is an example, where "few" and "many" are needed for Russian:
 
-~~~~yml
+```yml
   projects_count:
     zero: Zero Projects
     one: "%{count} Project"
     few: "%{count} Projects"
     many: "%{count} Projects"
     other: "%{count} Projects"
-~~~~
+```
 
 The key "misc.in_javascript.show_met_title" includes "&amp;". The "&amp;" is escaped by Rails since it's not marked as HTML safe.
 
@@ -142,9 +142,9 @@ translation has gone on):
   (note the hyphen vs. dash difference here).
   Simply add the following line to the top of criteria.js.erb:
 
-~~~~
+```
     depend_on NEW_LOCALE.yml
-~~~~
+```
 
 Note that the robots.txt automatically prevents crawling of
 user accounts in every locale, per `app/views/static_pages/robots.text.erb`.
@@ -159,10 +159,10 @@ We use the translation.io service.  You don't have to.
 You could instead create a stub locale file in the
 "config/locales" directory named LOCALE.yml.  A decent way to start is:
 
-~~~~
+```
 cd config/locales
 cp en.yml NEW_LOCALE.yml
-~~~~
+```
 
 Edit the top of the file to change "en:" to your locale name.
 
@@ -192,16 +192,16 @@ To learn more about Rails and internationalization, please read the
 
 Inside views you can use the 't' helper, e.g.,
 
-~~~~
+```
     <%= t('hello') %>
     <%= t('.current_scope') %>
-~~~~
+```
 
 Inside other code (e.g., in a flash message), use `I18n.t`:
 
-~~~~
+```
     I18n.t 'hello'
-~~~~
+```
 
 You can access 'I18n.locale' to see the current locale's value
 (this is a thread-local query, so this works fine when multiple
@@ -215,9 +215,9 @@ The primary text for the application is in English, and the English text present
 
 To send the English text to the translators for other languages, and copy those translations into the "config/locales" directory, run:
 
-~~~~sh
+```sh
     rake translation:sync
-~~~~
+```
 
 ## Cleaning up development environment storage space
 
@@ -227,23 +227,23 @@ If you develop for a period of time within an environment, you may start to run 
 
 The file log/test.log, in particular, gets huge if you routinely run tests locally.
 
-~~~~sh
+```sh
     rm log/*.log
-~~~~
+```
 
 ### Remove Ruby packages for Ruby versions you don't use
 
-~~~~
+```
     rm -fr ~/.rbenv/versions/RUBY_VERSION_YOU_DONT_USE
-~~~~
+```
 
 ### Reduce git repo size
 
 Running git's garbage collector manually may give you a few K, but is unlikely to help much, because git occasionally runs it automatically. That said, there's no harm in running it, here's how:
 
-~~~~
+```
     git gc
-~~~~
+```
 
 git gc's has an "--aggressive" option, but I suggest avoiding it, as that is almost never what you want.
 
